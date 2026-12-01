@@ -120,8 +120,8 @@ button.rowh{flex:1;min-width:0;display:flex;align-items:center;gap:8px;border:0;
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
-var APP_VERSION="1.9.0";
-var CHANGELOG=[["1.9.0","מדבקות: שם השולח הקבוע, כמות חבילות לכל משלוח (מדבקה לכל חבילה, \"1 מתוך N\"), וכתב גדול יותר"],["1.8.1","קיצור טקסט שורת החיפוש כדי שייכנס במסך הטלפון"],["1.8.0","תצוגת שורות מתרחבות במשרד, הדפסת מדבקות 70×105 עם ברקוד (8 בדף A4) עם בחירת מיקומים פנויים"],["1.7.0","לשליח: מוני קטגוריות, חיפוש ודוחות; התקנה כאפליקציה; מרכז התראות על משלוחים חדשים עם התראת מכשיר"],["1.6.0","שינוי שם הסוג לגוביינא, ושדה סכום לגבייה במשלוח גוביינא (מוצג לשליח, בדוח ובהודעות)"],["1.5.2","אייקון חבילה בלשונית הדפדפן"],["1.5.1","קישור איתור החבילה בהודעות מפנה לכתובת החדשה"],["1.5.0","בחירת מראה אישית לכל משתמש: אוטומטי, בהיר או כהה, וחמש פלטות צבעים"],["1.4.0","דוח פירוט משלוחים: סינון לפי תאריך, סטטוס וסוג, בחירת עמודות, הדפסה והורדה לאקסל"],["1.3.0","סטטוס ביטול וסטטוס כשל במסירה עם סיבה, חלון וואטסאפ אוטומטי ללקוח בשינוי סטטוס, הודעות ניתנות לעריכה, קישור איתור אישי"],["1.2.0","חיפוש לפי כל השדות, דף איתור חבילה ללקוחות (מספר חבילה וטלפון), תפקידים: אדמין, משרד ושליח"],["1.1.0","מחירון לפי סוג, כספים ותשלומים לשליח, חיפוש כתובת בגוגל, איסוף חזור בלבד, מספר גרסה"],["1.0.0","גרסה ראשונה: משלוחים, סטטוסים, טיימר, היסטוריה, צילום, הודעות"]];
+var APP_VERSION="1.9.1";
+var CHANGELOG=[["1.9.1","עלות המשלוח לפי חבילה: מחיר לחבילה כפול כמות החבילות (בכרטיס, בכספים ובדוח)"],["1.9.0","מדבקות: שם השולח הקבוע, כמות חבילות לכל משלוח (מדבקה לכל חבילה, \"1 מתוך N\"), וכתב גדול יותר"],["1.8.1","קיצור טקסט שורת החיפוש כדי שייכנס במסך הטלפון"],["1.8.0","תצוגת שורות מתרחבות במשרד, הדפסת מדבקות 70×105 עם ברקוד (8 בדף A4) עם בחירת מיקומים פנויים"],["1.7.0","לשליח: מוני קטגוריות, חיפוש ודוחות; התקנה כאפליקציה; מרכז התראות על משלוחים חדשים עם התראת מכשיר"],["1.6.0","שינוי שם הסוג לגוביינא, ושדה סכום לגבייה במשלוח גוביינא (מוצג לשליח, בדוח ובהודעות)"],["1.5.2","אייקון חבילה בלשונית הדפדפן"],["1.5.1","קישור איתור החבילה בהודעות מפנה לכתובת החדשה"],["1.5.0","בחירת מראה אישית לכל משתמש: אוטומטי, בהיר או כהה, וחמש פלטות צבעים"],["1.4.0","דוח פירוט משלוחים: סינון לפי תאריך, סטטוס וסוג, בחירת עמודות, הדפסה והורדה לאקסל"],["1.3.0","סטטוס ביטול וסטטוס כשל במסירה עם סיבה, חלון וואטסאפ אוטומטי ללקוח בשינוי סטטוס, הודעות ניתנות לעריכה, קישור איתור אישי"],["1.2.0","חיפוש לפי כל השדות, דף איתור חבילה ללקוחות (מספר חבילה וטלפון), תפקידים: אדמין, משרד ושליח"],["1.1.0","מחירון לפי סוג, כספים ותשלומים לשליח, חיפוש כתובת בגוגל, איסוף חזור בלבד, מספר גרסה"],["1.0.0","גרסה ראשונה: משלוחים, סטטוסים, טיימר, היסטוריה, צילום, הודעות"]];
 var GOOGLE_KEY="";
 var TRACK_URL="https://tamid-bashlichut.flytech.workers.dev/track.html";
 var SW_OK=true;
@@ -209,7 +209,10 @@ function isStopped(p){return ["done","returning","returned"].indexOf(p.status)>-
 function SL(p,st){return p.type==="pickup"&&st==="done"?"נאסף מהלקוח":S[st]}
 function ACTL(p,st){if(p.status==="failed"&&st==="enroute")return "ניסיון חוזר: יצאתי ללקוח";return p.type==="pickup"&&st==="done"?"נאסף מהלקוח":ACT[st]}
 function typeLabel(k){return k==="pickup"?"איסוף (חזור בלבד)":T[k]+(RET.indexOf(k)>-1?" (הלוך וחזור)":"")}
-function priceOf(p){return p.price!=null?p.price:(prices[p.type]||0)}
+function unitPrice(p){return p.price!=null?p.price:(prices[p.type]||0)}
+function qtyOf(p){return Math.max(1,parseInt(p.qty,10)||1)}
+function priceOf(p){return unitPrice(p)*qtyOf(p)}
+function priceLabel(p){var q=qtyOf(p);return q>1?fm(priceOf(p))+" ("+q+"×"+fm(unitPrice(p))+")":fm(priceOf(p))}
 function fm(n){return "₪"+(Math.round(n*100)/100).toLocaleString("he-IL")}
 function nextStatus(p){if(p.status==="failed")return "enroute";var f=flow(p),i=f.indexOf(p.status);return i>-1&&i<f.length-1?f[i+1]:null}
 
@@ -241,7 +244,7 @@ function links(p){
 function card(p,role){
   var t=timer(p),nx=nextStatus(p);
   var h='<div class="card '+t.cls+'"><div class="top"><div><div class="name">'+esc(p.name)+'</div>';
-  h+='<div class="tags"><span class="tag">#'+esc(p.number||"—")+'</span><span class="tag">'+T[p.type]+'</span>'+((p.qty||1)>1?'<span class="tag ret">📦×'+p.qty+'</span>':'')+(RET.indexOf(p.type)>-1?'<span class="tag ret">'+(p.type==="pickup"?'חזור בלבד':'הלוך וחזור')+'</span>':'')+'<span class="tag'+(p.status==="failed"||p.status==="cancelled"?' bad':'')+'">'+SL(p,p.status)+'</span>'+(role==="office"?'<span class="tag">'+fm(priceOf(p))+'</span>':'')+'</div></div>';
+  h+='<div class="tags"><span class="tag">#'+esc(p.number||"—")+'</span><span class="tag">'+T[p.type]+'</span>'+((p.qty||1)>1?'<span class="tag ret">📦×'+p.qty+'</span>':'')+(RET.indexOf(p.type)>-1?'<span class="tag ret">'+(p.type==="pickup"?'חזור בלבד':'הלוך וחזור')+'</span>':'')+'<span class="tag'+(p.status==="failed"||p.status==="cancelled"?' bad':'')+'">'+SL(p,p.status)+'</span>'+(role==="office"?'<span class="tag">'+priceLabel(p)+'</span>':'')+'</div></div>';
   h+='<div class="timer '+t.cls+'">'+t.txt+'</div></div>';
   if(p.address)h+='<div>'+esc(p.address)+'</div>';
   if(p.type==="cod")h+='<div class="note" style="font-weight:700;margin:4px 0">💵 לגבות: '+fm(p.codAmount||0)+'</div>';
@@ -333,8 +336,8 @@ function openForm(id){
   +'<label for="fPhone">טלפון</label><input id="fPhone" type="tel" inputmode="tel" value="'+esc(p.phone)+'">'
   +'<label for="fNum">מספר חבילה</label><input id="fNum" value="'+esc(p.number)+'">'
   +'<label for="fType">סוג משלוח</label><select class="f" id="fType">'+Object.keys(T).map(function(k){return '<option value="'+k+'"'+(k===p.type?' selected':'')+'>'+typeLabel(k)+'</option>'}).join("")+'</select>'
-  +'<label for="fPrice">מחיר (₪)</label><input id="fPrice" type="number" inputmode="decimal" min="0" step="0.5" value="'+(id?priceOf(p):(prices[p.type]||0))+'">'
-  +'<label for="fQty">כמות חבילות</label><input id="fQty" type="number" inputmode="numeric" min="1" step="1" value="'+(p.qty||1)+'">'
+  +'<label for="fPrice">מחיר לחבילה (₪)</label><input id="fPrice" type="number" inputmode="decimal" min="0" step="0.5" value="'+(id?unitPrice(p):(prices[p.type]||0))+'">'
+  +'<label for="fQty">כמות חבילות</label><input id="fQty" type="number" inputmode="numeric" min="1" step="1" value="'+(p.qty||1)+'"><div id="fTotal" class="note" style="margin-top:6px;font-weight:700"></div>'
   +'<div id="codBox" style="display:'+(p.type==="cod"?'block':'none')+'"><label for="fCod">סכום לגבייה (₪)</label><input id="fCod" type="number" inputmode="decimal" min="0" step="0.5" value="'+(p.codAmount||"")+'"></div>'
   +'<label for="fNotes">הערות</label><textarea id="fNotes" rows="2">'+esc(p.notes)+'</textarea>'
   +'<div style="display:flex;gap:8px;margin-top:14px"><button class="btn" id="save" style="flex:1">שמירה</button><button class="btn sec" id="cancel">ביטול</button></div>'
@@ -352,11 +355,13 @@ function openForm(id){
     if(rec.type==="cod"){rec.codAmount=parseFloat(document.getElementById("fCod").value)||0;if(!(rec.codAmount>0)){toast("הזן סכום לגבייה");document.getElementById("fCod").focus();return}}else delete rec.codAmount;
     if(flow(rec).indexOf(rec.status)<0&&rec.status!=="failed"&&rec.status!=="cancelled")rec.status="done";
     if(!id)rec.log=[{t:rec.createdAt,x:"נוצר",b:"משרד"}];
-    else{if(before!==[rec.name,rec.address,rec.phone,rec.number,rec.type,rec.notes].join("|"))addLog(rec,"פרטי המשלוח עודכנו");if(priceOf(p)!==rec.price)addLog(rec,"מחיר עודכן: "+fm(priceOf(p))+" ← "+fm(rec.price));if((p.codAmount||0)!==(rec.codAmount||0))addLog(rec,"סכום לגבייה: "+fm(p.codAmount||0)+" ← "+fm(rec.codAmount||0));if((p.qty||1)!==rec.qty)addLog(rec,"כמות חבילות: "+(p.qty||1)+" ← "+rec.qty)}
+    else{if(before!==[rec.name,rec.address,rec.phone,rec.number,rec.type,rec.notes].join("|"))addLog(rec,"פרטי המשלוח עודכנו");if(unitPrice(p)!==rec.price)addLog(rec,"מחיר לחבילה עודכן: "+fm(unitPrice(p))+" ← "+fm(rec.price));if((p.codAmount||0)!==(rec.codAmount||0))addLog(rec,"סכום לגבייה: "+fm(p.codAmount||0)+" ← "+fm(rec.codAmount||0));if((p.qty||1)!==rec.qty)addLog(rec,"כמות חבילות: "+(p.qty||1)+" ← "+rec.qty)}
     save(rec);closeForm();
   };
   if(id)document.getElementById("del").onclick=function(){if(!this.dataset.sure){this.dataset.sure=1;this.textContent="לחץ שוב לאישור מחיקה";return}remove(id);closeForm()};
-  document.getElementById("fType").onchange=function(){document.getElementById("fPrice").value=prices[this.value]||0;document.getElementById("codBox").style.display=this.value==="cod"?"block":"none"};
+  var updTotal=function(){var u=parseFloat(document.getElementById("fPrice").value)||0,q=Math.max(1,parseInt(document.getElementById("fQty").value,10)||1);document.getElementById("fTotal").textContent="סה״כ עלות: "+fm(u*q)+(q>1?" ("+q+" × "+fm(u)+")":"")};
+  document.getElementById("fType").onchange=function(){document.getElementById("fPrice").value=prices[this.value]||0;document.getElementById("codBox").style.display=this.value==="cod"?"block":"none";updTotal()};
+  document.getElementById("fPrice").oninput=updTotal;document.getElementById("fQty").oninput=updTotal;updTotal();
   attachPlaces();
   document.getElementById("fName").focus();
 }
@@ -412,7 +417,7 @@ function openSet(){
   var rows=Object.keys(T).map(function(k){return '<label for="pr_'+k+'">'+typeLabel(k)+'</label><input id="pr_'+k+'" type="number" inputmode="decimal" min="0" step="0.5" value="'+(prices[k]||0)+'">'}).join("");
   var log=CHANGELOG.map(function(c){return '<li><b>'+esc(c[0])+'</b> · '+esc(c[1])+'</li>'}).join("");
   var m=document.getElementById("modal");
-  m.innerHTML='<div class="modal" id="ov"><div class="sheet" role="dialog" aria-label="הגדרות"><h2 style="margin:0 0 4px">הגדרות</h2><p style="color:var(--mute);margin:0">מחיר לשליח לכל סוג משלוח (₪). משלוחים שכבר נוצרו שומרים את המחיר שלהם, ואפשר לשנות אותו בעריכת המשלוח.</p>'+rows
+  m.innerHTML='<div class="modal" id="ov"><div class="sheet" role="dialog" aria-label="הגדרות"><h2 style="margin:0 0 4px">הגדרות</h2><p style="color:var(--mute);margin:0">מחיר לחבילה לכל סוג משלוח (₪). העלות הכוללת היא המחיר כפול כמות החבילות. משלוחים שכבר נוצרו שומרים את המחיר שלהם, ואפשר לשנות אותו בעריכת המשלוח.</p>'+rows
   +'<div style="display:flex;gap:8px;margin-top:14px"><button class="btn" id="prSave" style="flex:1">שמירה</button><button class="btn sec" id="cancel">ביטול</button></div>'
   +(TRACK_URL?'<div class="sub">דף איתור ללקוחות</div><div class="note" dir="ltr" style="user-select:all;word-break:break-all">'+esc(TRACK_URL)+'</div>':'')+'<button class="btn sec" id="trSync" style="margin-top:8px">סנכרון איתור לכל המשלוחים הקיימים</button><div class="sub">גרסת האפליקציה: '+esc(APP_VERSION)+'</div><ul style="margin:0;padding-inline-start:18px;font-size:13px;color:var(--mute)">'+log+'</ul></div></div>';
   document.getElementById("cancel").onclick=closeForm;
@@ -457,7 +462,8 @@ var REP_COLS=[
  ["phone","טלפון",function(p){return p.phone||""}],
  ["type","סוג",function(p){return typeLabel(p.type)}],
  ["status","סטטוס",function(p){return SL(p,p.status)}],
- ["price","מחיר",function(p){return priceOf(p)}],
+ ["unit","מחיר לחבילה",function(p){return unitPrice(p)}],
+ ["price","סה״כ מחיר",function(p){return priceOf(p)}],
  ["cod","סכום לגבייה",function(p){return p.type==="cod"?(p.codAmount||0):""}],
  ["qty","כמות חבילות",function(p){return p.qty||1}],
  ["created","נוצר",function(p){return fmt(p.createdAt)}],
@@ -472,7 +478,7 @@ function reportRows(f){
     return p.createdAt>=from&&p.createdAt<=to&&(!f.status||p.status===f.status)&&(!f.type||p.type===f.type);
   }).sort(function(a,b){return a.createdAt-b.createdAt});
 }
-function reportCols(keys){return REP_COLS.filter(function(c){return keys.indexOf(c[0])>-1&&(c[0]!=="price"||canOffice)})}
+function reportCols(keys){return REP_COLS.filter(function(c){return keys.indexOf(c[0])>-1&&(c[0]!=="price"&&c[0]!=="unit"||canOffice)})}
 function toCsv(rows,cols){
   var q=function(v){v=String(v==null?"":v);return /[",\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
   return "\ufeff"+[cols.map(function(c){return q(c[1])}).join(",")].concat(rows.map(function(p){return cols.map(function(c){return q(c[2](p))}).join(",")})).join("\r\n");
@@ -491,7 +497,7 @@ function openReport(){
   +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div><label for="rfFrom">מתאריך (יצירה)</label><input id="rfFrom" type="date"></div><div><label for="rfTo">עד תאריך</label><input id="rfTo" type="date"></div></div>'
   +'<label for="rfStatus">סטטוס</label><select class="f" id="rfStatus"><option value="">הכל</option>'+Object.keys(S).map(function(k){return '<option value="'+k+'">'+S[k]+'</option>'}).join("")+'</select>'
   +'<label for="rfType">סוג משלוח</label><select class="f" id="rfType"><option value="">הכל</option>'+Object.keys(T).map(function(k){return '<option value="'+k+'">'+esc(typeLabel(k))+'</option>'}).join("")+'</select>'
-  +'<div class="sub">עמודות</div><div style="display:flex;flex-wrap:wrap;gap:6px">'+REP_COLS.filter(function(c){return c[0]!=="price"||canOffice}).map(function(c){return '<label class="chk" style="margin:0;padding:6px 10px"><input type="checkbox" data-col="'+c[0]+'" checked>'+esc(c[1])+'</label>'}).join("")+'</div>'
+  +'<div class="sub">עמודות</div><div style="display:flex;flex-wrap:wrap;gap:6px">'+REP_COLS.filter(function(c){return c[0]!=="price"&&c[0]!=="unit"||canOffice}).map(function(c){return '<label class="chk" style="margin:0;padding:6px 10px"><input type="checkbox" data-col="'+c[0]+'" checked>'+esc(c[1])+'</label>'}).join("")+'</div>'
   +'<div id="rfCount" class="sub"></div>'
   +'<div style="display:grid;gap:8px;margin-top:8px"><button class="btn big" id="rfPrint">🖨️ תצוגה להדפסה</button><button class="btn big sec" id="rfCsv">⬇️ הורדה לאקסל (CSV)</button><button class="btn big sec" id="rfCopy">📋 העתקה להדבקה באקסל</button><button class="btn big sec" id="cancel">סגירה</button></div></div></div>';
   var upd=function(){var f=readReportForm();document.getElementById("rfCount").textContent="נמצאו "+reportRows(f).length+" משלוחים"};
@@ -516,7 +522,7 @@ function showPrint(rows,cols,f){
   v.innerHTML='<div class="noprint" style="display:flex;gap:8px;margin-bottom:10px"><button class="btn" id="pvPrint">🖨️ הדפסה</button><button class="btn sec" id="pvClose">סגירה</button></div>'
    +'<h2 style="margin:0 0 4px">פירוט משלוחים</h2><div style="margin-bottom:8px">תקופה: '+esc(range)+' · '+rows.length+' משלוחים'+(canOffice?' · נמסרו '+done+' בסך '+esc(fm(total)):'')+' · הופק '+esc(fmt(Date.now()))+'</div>'
    +'<table><thead><tr>'+cols.map(function(c){return '<th>'+esc(c[1])+'</th>'}).join("")+'</tr></thead><tbody>'
-   +rows.map(function(p){return '<tr>'+cols.map(function(c){var x=c[2](p);return '<td>'+esc((c[0]==="price"||c[0]==="cod")&&x!==""?fm(x):x)+'</td>'}).join("")+'</tr>'}).join("")+'</tbody></table>';
+   +rows.map(function(p){return '<tr>'+cols.map(function(c){var x=c[2](p);return '<td>'+esc((c[0]==="price"||c[0]==="unit"||c[0]==="cod")&&x!==""?fm(x):x)+'</td>'}).join("")+'</tr>'}).join("")+'</tbody></table>';
   document.body.appendChild(v);
   document.getElementById("pvClose").onclick=function(){v.remove()};
   document.getElementById("pvPrint").onclick=function(){try{window.print()}catch(e){toast("ההדפסה נחסמה בדפדפן")}};
