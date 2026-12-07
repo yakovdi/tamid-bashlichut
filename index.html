@@ -786,8 +786,8 @@ svg.leaflet-image-layer.leaflet-interactive path {
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
-var APP_VERSION="1.11.0";
-var CHANGELOG=[["1.11.0","סידור מחדש של המדבקה: כמות חבילות למעלה בשמאל, תאריך למטה, ברקוד דק, מספר חבילה מתחת לברקוד, ושולח בלי כתובת"],["1.10.1","מדבקות: ההערה מודפסת במלואה, והכתב מתכווץ אוטומטית כדי שכל הטקסט ייכנס"],["1.10.0","מפה עם דקירות לכל המשלוחים הפעילים, זום וכרטיס משלוח בלחיצה על דקירה; תיקון עיצוב: תג ההתראות בפעמון ותצוגת הדוח להדפסה"],["1.9.1","עלות המשלוח לפי חבילה: מחיר לחבילה כפול כמות החבילות (בכרטיס, בכספים ובדוח)"],["1.9.0","מדבקות: שם השולח הקבוע, כמות חבילות לכל משלוח (מדבקה לכל חבילה, \"1 מתוך N\"), וכתב גדול יותר"],["1.8.1","קיצור טקסט שורת החיפוש כדי שייכנס במסך הטלפון"],["1.8.0","תצוגת שורות מתרחבות במשרד, הדפסת מדבקות 70×105 עם ברקוד (8 בדף A4) עם בחירת מיקומים פנויים"],["1.7.0","לשליח: מוני קטגוריות, חיפוש ודוחות; התקנה כאפליקציה; מרכז התראות על משלוחים חדשים עם התראת מכשיר"],["1.6.0","שינוי שם הסוג לגוביינא, ושדה סכום לגבייה במשלוח גוביינא (מוצג לשליח, בדוח ובהודעות)"],["1.5.2","אייקון חבילה בלשונית הדפדפן"],["1.5.1","קישור איתור החבילה בהודעות מפנה לכתובת החדשה"],["1.5.0","בחירת מראה אישית לכל משתמש: אוטומטי, בהיר או כהה, וחמש פלטות צבעים"],["1.4.0","דוח פירוט משלוחים: סינון לפי תאריך, סטטוס וסוג, בחירת עמודות, הדפסה והורדה לאקסל"],["1.3.0","סטטוס ביטול וסטטוס כשל במסירה עם סיבה, חלון וואטסאפ אוטומטי ללקוח בשינוי סטטוס, הודעות ניתנות לעריכה, קישור איתור אישי"],["1.2.0","חיפוש לפי כל השדות, דף איתור חבילה ללקוחות (מספר חבילה וטלפון), תפקידים: אדמין, משרד ושליח"],["1.1.0","מחירון לפי סוג, כספים ותשלומים לשליח, חיפוש כתובת בגוגל, איסוף חזור בלבד, מספר גרסה"],["1.0.0","גרסה ראשונה: משלוחים, סטטוסים, טיימר, היסטוריה, צילום, הודעות"]];
+var APP_VERSION="1.12.0";
+var CHANGELOG=[["1.12.0","רישום שליחת הודעות ללקוח בלוג; כשל וביטול נשארים בסטטוס שלהם גם בחזרה למשרד; סיבת כשל וסיבת ביטול חובה ומופיעות בדוח; שדות חובה ביצירת משלוח"],["1.11.0","סידור מחדש של המדבקה: כמות חבילות למעלה בשמאל, תאריך למטה, ברקוד דק, מספר חבילה מתחת לברקוד, ושולח בלי כתובת"],["1.10.1","מדבקות: ההערה מודפסת במלואה, והכתב מתכווץ אוטומטית כדי שכל הטקסט ייכנס"],["1.10.0","מפה עם דקירות לכל המשלוחים הפעילים, זום וכרטיס משלוח בלחיצה על דקירה; תיקון עיצוב: תג ההתראות בפעמון ותצוגת הדוח להדפסה"],["1.9.1","עלות המשלוח לפי חבילה: מחיר לחבילה כפול כמות החבילות (בכרטיס, בכספים ובדוח)"],["1.9.0","מדבקות: שם השולח הקבוע, כמות חבילות לכל משלוח (מדבקה לכל חבילה, \"1 מתוך N\"), וכתב גדול יותר"],["1.8.1","קיצור טקסט שורת החיפוש כדי שייכנס במסך הטלפון"],["1.8.0","תצוגת שורות מתרחבות במשרד, הדפסת מדבקות 70×105 עם ברקוד (8 בדף A4) עם בחירת מיקומים פנויים"],["1.7.0","לשליח: מוני קטגוריות, חיפוש ודוחות; התקנה כאפליקציה; מרכז התראות על משלוחים חדשים עם התראת מכשיר"],["1.6.0","שינוי שם הסוג לגוביינא, ושדה סכום לגבייה במשלוח גוביינא (מוצג לשליח, בדוח ובהודעות)"],["1.5.2","אייקון חבילה בלשונית הדפדפן"],["1.5.1","קישור איתור החבילה בהודעות מפנה לכתובת החדשה"],["1.5.0","בחירת מראה אישית לכל משתמש: אוטומטי, בהיר או כהה, וחמש פלטות צבעים"],["1.4.0","דוח פירוט משלוחים: סינון לפי תאריך, סטטוס וסוג, בחירת עמודות, הדפסה והורדה לאקסל"],["1.3.0","סטטוס ביטול וסטטוס כשל במסירה עם סיבה, חלון וואטסאפ אוטומטי ללקוח בשינוי סטטוס, הודעות ניתנות לעריכה, קישור איתור אישי"],["1.2.0","חיפוש לפי כל השדות, דף איתור חבילה ללקוחות (מספר חבילה וטלפון), תפקידים: אדמין, משרד ושליח"],["1.1.0","מחירון לפי סוג, כספים ותשלומים לשליח, חיפוש כתובת בגוגל, איסוף חזור בלבד, מספר גרסה"],["1.0.0","גרסה ראשונה: משלוחים, סטטוסים, טיימר, היסטוריה, צילום, הודעות"]];
 var GOOGLE_KEY="";
 var TRACK_URL="https://tamid-bashlichut.flytech.workers.dev/track.html";
 var SW_OK=true;
@@ -841,19 +841,20 @@ function openWa(pid,kind){
   m.innerHTML='<div class="modal" id="ov"><div class="sheet" role="dialog" aria-label="הודעה ללקוח"><h2 style="margin:0 0 8px">שליחת הודעה ללקוח</h2><div class="note" style="white-space:pre-wrap">'+esc(text)+'</div><a class="btn big" id="waGo" style="display:block;text-align:center;text-decoration:none;margin-top:10px" target="_blank" rel="noopener" href="https://wa.me/'+phoneIntl(p.phone)+'?text='+encodeURIComponent(text)+'">שליחה בוואטסאפ ל'+esc(p.name)+'</a><button class="btn big sec" id="cancel" style="margin-top:8px">דילוג</button></div></div>';
   document.getElementById("cancel").onclick=closeForm;
   document.getElementById("ov").onclick=function(e){if(e.target.id==="ov")closeForm()};
-  document.getElementById("waGo").onclick=function(){setTimeout(closeForm,400)};
+  document.getElementById("waGo").onclick=function(){logAction(pid,"נפתחה הודעת וואטסאפ ללקוח ("+({pickup:"פתיחת בקשת איסוף",picked:"נאסף",enroute:"בדרך ללקוח",done:"נמסר"}[kind]||kind)+")");setTimeout(closeForm,400)};
 }
 function openFail(pid){
   var p=parcels.find(function(x){return x.id===pid});if(!p)return;
   var m=document.getElementById("modal");
   m.innerHTML='<div class="modal" id="ov"><div class="sheet" role="dialog" aria-label="כשל במסירה"><h2 style="margin:0 0 8px">כשל במסירה: '+esc(p.name)+'</h2>'
-  +FAIL_REASONS.map(function(r,i){return '<label class="chk"><input type="radio" name="fr" value="'+i+'"'+(i===0?' checked':'')+'>'+(i+1)+'. '+esc(r)+'</label>'}).join("")
+  +FAIL_REASONS.map(function(r,i){return '<label class="chk"><input type="radio" name="fr" value="'+i+'">'+(i+1)+'. '+esc(r)+'</label>'}).join("")
   +'<label for="frNote">פירוט (חובה בסיבה האחרונה)</label><input id="frNote">'
   +'<div style="display:flex;gap:8px;margin-top:14px"><button class="btn" id="frOk" style="flex:1">שמירת כשל</button><button class="btn sec" id="cancel">חזרה</button></div></div></div>';
   document.getElementById("cancel").onclick=closeForm;
   document.getElementById("ov").onclick=function(e){if(e.target.id==="ov")closeForm()};
   document.getElementById("frOk").onclick=function(){
-    var i=parseInt(m.querySelector('input[name="fr"]:checked').value,10),note=document.getElementById("frNote").value.trim();
+    var sel=m.querySelector('input[name="fr"]:checked');if(!sel){toast("יש לבחור סיבה לכשל");return}
+    var i=parseInt(sel.value,10),note=document.getElementById("frNote").value.trim();
     if(i===FAIL_REASONS.length-1&&!note){document.getElementById("frNote").focus();return}
     var reason=(i===FAIL_REASONS.length-1?"":FAIL_REASONS[i])+(note?(i===FAIL_REASONS.length-1?"":": ")+note:"");
     setStatus(pid,"failed",reason);closeForm();
@@ -862,15 +863,15 @@ function openFail(pid){
 function openCancel(pid){
   var p=parcels.find(function(x){return x.id===pid});if(!p)return;
   var m=document.getElementById("modal");
-  m.innerHTML='<div class="modal" id="ov"><div class="sheet" role="dialog" aria-label="ביטול משלוח"><h2 style="margin:0 0 8px">ביטול משלוח: '+esc(p.name)+'</h2><p style="color:var(--mute);margin:0">המשלוח יסומן כמבוטל ולא יחושב בכספים.</p><label for="cnNote">סיבת ביטול (לא חובה)</label><input id="cnNote"><div style="display:flex;gap:8px;margin-top:14px"><button class="btn del" id="cnOk" style="flex:1;background:var(--bad);color:#fff">ביטול משלוח</button><button class="btn sec" id="cancel">חזרה</button></div></div></div>';
+  m.innerHTML='<div class="modal" id="ov"><div class="sheet" role="dialog" aria-label="ביטול משלוח"><h2 style="margin:0 0 8px">ביטול משלוח: '+esc(p.name)+'</h2><p style="color:var(--mute);margin:0">המשלוח יסומן כמבוטל ולא יחושב בכספים.</p><label for="cnNote">סיבת ביטול (חובה)</label><input id="cnNote"><div style="display:flex;gap:8px;margin-top:14px"><button class="btn del" id="cnOk" style="flex:1;background:var(--bad);color:#fff">ביטול משלוח</button><button class="btn sec" id="cancel">חזרה</button></div></div></div>';
   document.getElementById("cancel").onclick=closeForm;
   document.getElementById("ov").onclick=function(e){if(e.target.id==="ov")closeForm()};
-  document.getElementById("cnOk").onclick=function(){setStatus(pid,"cancelled",document.getElementById("cnNote").value.trim());closeForm()};
+  document.getElementById("cnOk").onclick=function(){var rs=document.getElementById("cnNote").value.trim();if(!rs){document.getElementById("cnNote").focus();toast("יש להזין סיבת ביטול");return}setStatus(pid,"cancelled",rs);closeForm()};
 }
 
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function flow(p){if(p.type==="pickup")return ["new","enroute","done","returning","returned"];return RET.indexOf(p.type)>-1?["new","picked","enroute","done","returning","returned"]:["new","picked","enroute","done"]}
-function isFinal(p){var f=flow(p);return p.status===f[f.length-1]||p.status==="cancelled"}
+function isFinal(p){if(p.status==="cancelled")return !(p.needReturn&&p.back!=="returned");var f=flow(p);return p.status===f[f.length-1]}
 function isStopped(p){return ["done","returning","returned"].indexOf(p.status)>-1}
 function SL(p,st){return p.type==="pickup"&&st==="done"?"נאסף מהלקוח":S[st]}
 function ACTL(p,st){if(p.status==="failed"&&st==="enroute")return "ניסיון חוזר: יצאתי ללקוח";return p.type==="pickup"&&st==="done"?"נאסף מהלקוח":ACT[st]}
@@ -903,7 +904,7 @@ function links(p){
   if(p.address){var q=encodeURIComponent(p.address);
     h+='<div class="row"><span class="t">ניווט</span><a class="lnk" target="_blank" rel="noopener" href="https://waze.com/ul?q='+q+'&navigate=yes">Waze</a><a class="lnk" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination='+q+'">Google Maps</a></div>';}
   if(p.phone){var ph=esc(p.phone.replace(/[^\d+]/g,"")),mt=encodeURIComponent(msgFor(p));
-    h+='<div class="row"><span class="t">'+esc(p.phone)+'</span><a class="lnk" target="_blank" rel="noopener" data-fb="tel" data-pid="'+p.id+'" href="tel:'+ph+'">חיוג</a><a class="lnk" target="_blank" rel="noopener" href="https://wa.me/'+phoneIntl(p.phone)+'?text='+mt+'">וואטסאפ</a><a class="lnk" target="_blank" rel="noopener" data-fb="sms" data-pid="'+p.id+'" href="sms:'+ph+'?&body='+mt+'">SMS</a></div>';}
+    h+='<div class="row"><span class="t">'+esc(p.phone)+'</span><a class="lnk" target="_blank" rel="noopener" data-fb="tel" data-pid="'+p.id+'" href="tel:'+ph+'">חיוג</a><a class="lnk" target="_blank" rel="noopener" href="https://wa.me/'+phoneIntl(p.phone)+'?text='+mt+'" data-log="wa" data-pid="'+p.id+'">וואטסאפ</a><a class="lnk" target="_blank" rel="noopener" data-fb="sms" data-pid="'+p.id+'" href="sms:'+ph+'?&body='+mt+'">SMS</a></div>';}
   return h;
 }
 
@@ -916,6 +917,8 @@ function card(p,role){
   if(p.type==="cod")h+='<div class="note" style="font-weight:700;margin:4px 0">💵 לגבות: '+fm(p.codAmount||0)+'</div>';
   h+=links(p);
   if(p.notes)h+='<div class="note">'+esc(p.notes)+'</div>';
+  if(p.status==="cancelled"&&p.cancelReason)h+='<div class="note" style="border-inline-start:4px solid var(--bad)"><b>סיבת ביטול:</b> '+esc(p.cancelReason)+'</div>';
+  if(p.back)h+='<div class="note"><b>'+(p.back==="returned"?'חזר למשרד':'בדרך חזרה למשרד')+'</b> · '+esc(fmt(p.backAt))+'</div>';
   if(p.status==="failed"&&p.failReason)h+='<div class="note" style="border-inline-start:4px solid var(--bad)"><b>כשל במסירה:</b> '+esc(p.failReason)+'</div>';
   if(role==="courier")h+='<div class="sub" style="margin:8px 0 4px">הערת שליח</div><textarea rows="2" aria-label="הערת שליח" data-cn="'+p.id+'" placeholder="למשל: אין מענה, הושאר אצל שכן">'+esc(p.courierNote)+'</textarea>';
   else if(p.courierNote)h+='<div class="note"><b>הערת שליח:</b> '+esc(p.courierNote)+'</div>';
@@ -927,6 +930,7 @@ function card(p,role){
   if(nx)h+='<button class="btn" data-next="'+p.id+'">'+ACTL(p,nx)+'</button>';
   if(p.type==="pickup"&&p.status==="new")h+='<button class="btn sec" data-wa="pickup" data-id="'+p.id+'">📲 הודעת איסוף</button>';
   if(["picked","enroute"].indexOf(p.status)>-1)h+='<button class="btn sec" data-fail="'+p.id+'">❌ כשל</button>';
+  if((p.status==="failed"||(p.status==="cancelled"&&p.needReturn))&&p.back!=="returned")h+='<button class="btn" data-back="'+p.id+'">'+(p.back==="returning"?'✔ חזר למשרד':'🏢 בדרך חזרה למשרד')+'</button>';
   if(role==="office"){
     h+='<select aria-label="סטטוס" data-st="'+p.id+'">'+Object.keys(S).filter(function(k){return flow(p).indexOf(k)>-1||k==="failed"||k==="cancelled"}).map(function(k){return '<option value="'+k+'"'+(k===p.status?' selected':'')+'>'+SL(p,k)+'</option>'}).join("")+'</select>';
     h+='<button class="btn sec" data-edit="'+p.id+'">עריכה</button>';
@@ -983,7 +987,7 @@ function render(){
     var fresh=active.filter(function(p){return p.status==="new"});
     var shown=fresh.length;
     if(fresh.length)h+='<div class="sub">חדשים לאיסוף ('+fresh.length+')</div>'+fresh.map(function(p){return card(p,"courier")}).join("");
-    [["picked","נאספו, מוכנים ליציאה"],["enroute","בדרך ללקוח"],["failed","כשל במסירה: ניסיון חוזר או החזרה"],["done","נמסרו, ממתינים לחזרה"],["returning","בדרך חזרה למשרד"]].forEach(function(g){
+    [["picked","נאספו, מוכנים ליציאה"],["enroute","בדרך ללקוח"],["failed","כשל במסירה: ניסיון חוזר או החזרה"],["cancelled","בוטלו: להחזיר למשרד"],["done","נמסרו, ממתינים לחזרה"],["returning","בדרך חזרה למשרד"]].forEach(function(g){
       var l=active.filter(function(p){return p.status===g[0]});
       if(l.length){shown+=l.length;h+='<div class="sub">'+g[1]+' ('+l.length+')</div>'+l.map(function(p){return card(p,"courier")}).join("")}
     });
@@ -999,10 +1003,10 @@ function openForm(id){
   var p=id?parcels.find(function(x){return x.id===id}):{type:"regular"};
   var m=document.getElementById("modal");
   m.innerHTML='<div class="modal" id="ov"><div class="sheet" role="dialog" aria-label="משלוח"><h2 style="margin:0 0 4px">'+(id?"עריכת משלוח":"משלוח חדש")+'</h2>'
-  +'<label for="fName">שם</label><input id="fName" value="'+esc(p.name)+'">'
-  +'<label for="fAddr">כתובת</label><input id="fAddr" value="'+esc(p.address)+'" placeholder="רחוב, מספר, עיר">'
-  +'<label for="fPhone">טלפון</label><input id="fPhone" type="tel" inputmode="tel" value="'+esc(p.phone)+'">'
-  +'<label for="fNum">מספר חבילה</label><input id="fNum" value="'+esc(p.number)+'">'
+  +'<label for="fName">שם'+(id?'':' *')+'</label><input id="fName" value="'+esc(p.name)+'">'
+  +'<label for="fAddr">כתובת'+(id?'':' *')+'</label><input id="fAddr" value="'+esc(p.address)+'" placeholder="רחוב, מספר, עיר">'
+  +'<label for="fPhone">טלפון'+(id?'':' *')+'</label><input id="fPhone" type="tel" inputmode="tel" value="'+esc(p.phone)+'">'
+  +'<label for="fNum">מספר חבילה'+(id?'':' *')+'</label><input id="fNum" value="'+esc(p.number)+'">'
   +'<label for="fType">סוג משלוח</label><select class="f" id="fType">'+Object.keys(T).map(function(k){return '<option value="'+k+'"'+(k===p.type?' selected':'')+'>'+typeLabel(k)+'</option>'}).join("")+'</select>'
   +'<label for="fPrice">מחיר לחבילה (₪)</label><input id="fPrice" type="number" inputmode="decimal" min="0" step="0.5" value="'+(id?unitPrice(p):(prices[p.type]||0))+'">'
   +'<label for="fQty">כמות חבילות</label><input id="fQty" type="number" inputmode="numeric" min="1" step="1" value="'+(p.qty||1)+'"><div id="fTotal" class="note" style="margin-top:6px;font-weight:700"></div>'
@@ -1015,7 +1019,11 @@ function openForm(id){
   document.getElementById("ov").onclick=function(e){if(e.target.id==="ov")closeForm()};
   document.getElementById("save").onclick=function(){
     var name=document.getElementById("fName").value.trim();
-    if(!name){document.getElementById("fName").focus();return}
+    if(!id){
+      var reqs=[["fName","שם"],["fAddr","כתובת"],["fPhone","טלפון"],["fNum","מספר חבילה"]],miss=[],firstBad=null;
+      reqs.forEach(function(r){var el=document.getElementById(r[0]),bad=!el.value.trim();el.style.borderColor=bad?"var(--bad)":"";if(bad){miss.push(r[1]);if(!firstBad)firstBad=el}});
+      if(miss.length){toast("יש למלא: "+miss.join(", "));firstBad.focus();return}
+    }else if(!name){document.getElementById("fName").focus();return}
     var before=id?[p.name,p.address,p.phone,p.number,p.type,p.notes].join("|"):"";
     var rec=id?Object.assign({},p):{id:"p"+Date.now(),status:"new",createdAt:Date.now()};
     rec.name=name;rec.address=document.getElementById("fAddr").value.trim();rec.phone=document.getElementById("fPhone").value.trim();
@@ -1138,7 +1146,9 @@ var REP_COLS=[
  ["done","נמסר",function(p){return p.doneAt?fmt(p.doneAt):""}],
  ["notes","הערות",function(p){return p.notes||""}],
  ["courierNote","הערת שליח",function(p){return p.courierNote||""}],
- ["failReason","סיבת כשל",function(p){return p.failReason||""}]
+ ["failReason","סיבת כשל",function(p){return p.failReason||""}],
+ ["cancelReason","סיבת ביטול",function(p){return p.cancelReason||""}],
+ ["back","חזרה למשרד",function(p){return p.back?(p.back==="returned"?"חזר למשרד":"בדרך חזרה")+" "+fmt(p.backAt):""}]
 ];
 function reportRows(f){
   var from=f.from?new Date(f.from+"T00:00:00").getTime():0,to=f.to?new Date(f.to+"T23:59:59").getTime():Infinity;
@@ -1306,7 +1316,7 @@ function tshort(p){var t=timer(p);if(p.status==="cancelled")return "";if(isStopp
 function rowHtml(p){
   var t=timer(p),ex=!!expanded[p.id],bad=(p.status==="failed"||p.status==="cancelled")?" bad":"";
   return '<div class="rowi '+t.cls+'"><div class="rowt"><input type="checkbox" data-sel="'+p.id+'" aria-label="בחירה"'+(selected[p.id]?' checked':'')+'>'
-   +'<button class="rowh" data-exp="'+p.id+'" aria-expanded="'+ex+'"><span class="rn">#'+esc(p.number||"—")+'</span><span class="rm">'+esc(p.name)+(p.address?' <small>· '+esc(p.address)+'</small>':'')+'</span><span class="tag hide-s">'+esc(T[p.type])+'</span>'+((p.qty||1)>1?'<span class="tag ret">📦×'+p.qty+'</span>':'')+(p.type==="cod"?'<span class="tag ret">💵 '+esc(fm(p.codAmount||0))+'</span>':'')+'<span class="tag'+bad+'">'+esc(SL(p,p.status))+'</span><span class="timer '+t.cls+' hide-s">'+tshort(p)+'</span><span>'+(ex?'▲':'▼')+'</span></button></div>'
+   +'<button class="rowh" data-exp="'+p.id+'" aria-expanded="'+ex+'"><span class="rn">#'+esc(p.number||"—")+'</span><span class="rm">'+esc(p.name)+(p.address?' <small>· '+esc(p.address)+'</small>':'')+'</span><span class="tag hide-s">'+esc(T[p.type])+'</span>'+((p.qty||1)>1?'<span class="tag ret">📦×'+p.qty+'</span>':'')+(p.type==="cod"?'<span class="tag ret">💵 '+esc(fm(p.codAmount||0))+'</span>':'')+'<span class="tag'+bad+'">'+esc(SL(p,p.status))+'</span>'+(p.back?'<span class="tag">'+(p.back==="returned"?'חזר למשרד':'בדרך חזרה')+'</span>':'')+'<span class="timer '+t.cls+' hide-s">'+tshort(p)+'</span><span>'+(ex?'▲':'▼')+'</span></button></div>'
    +(ex?'<div class="rowb">'+card(p,"office")+'</div>':'')+'</div>';
 }
 function selCount(){return parcels.filter(function(p){return selected[p.id]}).length}
@@ -1543,15 +1553,34 @@ function openPhoto(id){
 
 function setStatus(id,st,reason){
   var p=parcels.find(function(x){return x.id===id});if(!p||p.status===st)return;
+  if((st==="failed"||st==="cancelled")&&!(reason||"").trim()){toast("יש להזין סיבה");return}
   var r=Object.assign({},p);r.status=st;addLog(r,"סטטוס: "+SL(r,st)+(reason?" ("+reason+")":""));if(st==="failed")r.failReason=reason||"";else delete r.failReason;
+  if(st==="cancelled"){r.cancelReason=reason;r.needReturn=(["picked","enroute","returning"].indexOf(p.status)>-1)||(p.status==="failed"&&p.back!=="returned")}else{delete r.cancelReason;delete r.needReturn}
+  if(st!=="failed"&&st!=="cancelled"){delete r.back;delete r.backAt}
   if(["done","returning","returned"].indexOf(st)>-1){if(!r.doneAt)r.doneAt=Date.now()}else{delete r.doneAt}
   save(r);
 }
 
 
+function setBack(id){
+  var p=parcels.find(function(x){return x.id===id});if(!p)return;
+  var r=Object.assign({},p),nx=p.back==="returning"?"returned":"returning";
+  r.back=nx;r.backAt=Date.now();
+  addLog(r,(nx==="returning"?"בדרך חזרה למשרד":"חזר למשרד")+" (הסטטוס נשאר: "+SL(r,p.status)+")");
+  save(r);
+}
+function logAction(pid,text){
+  var p=parcels.find(function(x){return x.id===pid});if(!p)return;
+  addLog(p,text);
+  if(db){db.collection("parcels").doc(pid).update({log:p.log}).catch(function(){})}else lsSave();
+}
+document.addEventListener("click",function(e){
+  var a=e.target.closest&&e.target.closest("a[data-log],a[data-fb=sms]");if(!a)return;
+  logAction(a.dataset.pid,a.dataset.fb==="sms"?"נפתחה הודעת SMS ללקוח":"נפתחה הודעת וואטסאפ ללקוח (הודעה כללית)");
+});
 function normPhone(ph){var d=String(ph||"").replace(/\D/g,"");if(d.indexOf("972")===0)d="0"+d.slice(3);return d}
 function matches(p,q){
-  var hay=[p.name,p.address,p.phone,normPhone(p.phone),p.number,p.notes,p.courierNote,p.failReason,p.type==="cod"?p.codAmount:"",T[p.type],typeLabel(p.type),SL(p,p.status),canOffice?priceOf(p):""].join(" ").toLowerCase();
+  var hay=[p.name,p.address,p.phone,normPhone(p.phone),p.number,p.notes,p.courierNote,p.failReason,p.cancelReason,p.type==="cod"?p.codAmount:"",T[p.type],typeLabel(p.type),SL(p,p.status),canOffice?priceOf(p):""].join(" ").toLowerCase();
   return q.toLowerCase().split(/\s+/).filter(Boolean).every(function(t){return hay.indexOf(t)>-1});
 }
 function trackKey(p){
@@ -1611,6 +1640,7 @@ document.addEventListener("click",function(e){
   if(t.id==="labbtn"){openLabels();return}
   if(t.id==="mapbtn"){openMap();return}
   if(t.id==="modebtn"){viewMode=viewMode==="rows"?"cards":"rows";try{localStorage.setItem("viewMode",viewMode)}catch(e){}render();return}
+  if(t.dataset.back){setBack(t.dataset.back);return}
   if(t.dataset.fail){openFail(t.dataset.fail);return}
   if(t.dataset.wa){openWa(t.dataset.id,t.dataset.wa);return}
   if(t.dataset.f){filter=t.dataset.f;render();return}
