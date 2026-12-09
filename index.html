@@ -786,10 +786,11 @@ svg.leaflet-image-layer.leaflet-interactive path {
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
-var APP_VERSION="1.13.0";
-var CHANGELOG=[["1.13.0","שדה תכולה (למשרד בלבד, לא במדבקה ולא אצל השליח); סיבת כשל: לקוח סירב לקבל; כשל או ביטול שחזרו למשרד נסגרים ולא נשארים פעילים"],["1.12.0","רישום שליחת הודעות ללקוח בלוג; כשל וביטול נשארים בסטטוס שלהם גם בחזרה למשרד; סיבת כשל וסיבת ביטול חובה ומופיעות בדוח; שדות חובה ביצירת משלוח"],["1.11.0","סידור מחדש של המדבקה: כמות חבילות למעלה בשמאל, תאריך למטה, ברקוד דק, מספר חבילה מתחת לברקוד, ושולח בלי כתובת"],["1.10.1","מדבקות: ההערה מודפסת במלואה, והכתב מתכווץ אוטומטית כדי שכל הטקסט ייכנס"],["1.10.0","מפה עם דקירות לכל המשלוחים הפעילים, זום וכרטיס משלוח בלחיצה על דקירה; תיקון עיצוב: תג ההתראות בפעמון ותצוגת הדוח להדפסה"],["1.9.1","עלות המשלוח לפי חבילה: מחיר לחבילה כפול כמות החבילות (בכרטיס, בכספים ובדוח)"],["1.9.0","מדבקות: שם השולח הקבוע, כמות חבילות לכל משלוח (מדבקה לכל חבילה, \"1 מתוך N\"), וכתב גדול יותר"],["1.8.1","קיצור טקסט שורת החיפוש כדי שייכנס במסך הטלפון"],["1.8.0","תצוגת שורות מתרחבות במשרד, הדפסת מדבקות 70×105 עם ברקוד (8 בדף A4) עם בחירת מיקומים פנויים"],["1.7.0","לשליח: מוני קטגוריות, חיפוש ודוחות; התקנה כאפליקציה; מרכז התראות על משלוחים חדשים עם התראת מכשיר"],["1.6.0","שינוי שם הסוג לגוביינא, ושדה סכום לגבייה במשלוח גוביינא (מוצג לשליח, בדוח ובהודעות)"],["1.5.2","אייקון חבילה בלשונית הדפדפן"],["1.5.1","קישור איתור החבילה בהודעות מפנה לכתובת החדשה"],["1.5.0","בחירת מראה אישית לכל משתמש: אוטומטי, בהיר או כהה, וחמש פלטות צבעים"],["1.4.0","דוח פירוט משלוחים: סינון לפי תאריך, סטטוס וסוג, בחירת עמודות, הדפסה והורדה לאקסל"],["1.3.0","סטטוס ביטול וסטטוס כשל במסירה עם סיבה, חלון וואטסאפ אוטומטי ללקוח בשינוי סטטוס, הודעות ניתנות לעריכה, קישור איתור אישי"],["1.2.0","חיפוש לפי כל השדות, דף איתור חבילה ללקוחות (מספר חבילה וטלפון), תפקידים: אדמין, משרד ושליח"],["1.1.0","מחירון לפי סוג, כספים ותשלומים לשליח, חיפוש כתובת בגוגל, איסוף חזור בלבד, מספר גרסה"],["1.0.0","גרסה ראשונה: משלוחים, סטטוסים, טיימר, היסטוריה, צילום, הודעות"]];
+var APP_VERSION="1.13.1";
+var CHANGELOG=[["1.13.1","הכנה לכמה מערכות: שם העסק ושם השולח במדבקה ניתנים להגדרה לכל מערכת (בלי שינוי במערכת הקיימת)"],["1.13.0","שדה תכולה (למשרד בלבד, לא במדבקה ולא אצל השליח); סיבת כשל: לקוח סירב לקבל; כשל או ביטול שחזרו למשרד נסגרים ולא נשארים פעילים"],["1.12.0","רישום שליחת הודעות ללקוח בלוג; כשל וביטול נשארים בסטטוס שלהם גם בחזרה למשרד; סיבת כשל וסיבת ביטול חובה ומופיעות בדוח; שדות חובה ביצירת משלוח"],["1.11.0","סידור מחדש של המדבקה: כמות חבילות למעלה בשמאל, תאריך למטה, ברקוד דק, מספר חבילה מתחת לברקוד, ושולח בלי כתובת"],["1.10.1","מדבקות: ההערה מודפסת במלואה, והכתב מתכווץ אוטומטית כדי שכל הטקסט ייכנס"],["1.10.0","מפה עם דקירות לכל המשלוחים הפעילים, זום וכרטיס משלוח בלחיצה על דקירה; תיקון עיצוב: תג ההתראות בפעמון ותצוגת הדוח להדפסה"],["1.9.1","עלות המשלוח לפי חבילה: מחיר לחבילה כפול כמות החבילות (בכרטיס, בכספים ובדוח)"],["1.9.0","מדבקות: שם השולח הקבוע, כמות חבילות לכל משלוח (מדבקה לכל חבילה, \"1 מתוך N\"), וכתב גדול יותר"],["1.8.1","קיצור טקסט שורת החיפוש כדי שייכנס במסך הטלפון"],["1.8.0","תצוגת שורות מתרחבות במשרד, הדפסת מדבקות 70×105 עם ברקוד (8 בדף A4) עם בחירת מיקומים פנויים"],["1.7.0","לשליח: מוני קטגוריות, חיפוש ודוחות; התקנה כאפליקציה; מרכז התראות על משלוחים חדשים עם התראת מכשיר"],["1.6.0","שינוי שם הסוג לגוביינא, ושדה סכום לגבייה במשלוח גוביינא (מוצג לשליח, בדוח ובהודעות)"],["1.5.2","אייקון חבילה בלשונית הדפדפן"],["1.5.1","קישור איתור החבילה בהודעות מפנה לכתובת החדשה"],["1.5.0","בחירת מראה אישית לכל משתמש: אוטומטי, בהיר או כהה, וחמש פלטות צבעים"],["1.4.0","דוח פירוט משלוחים: סינון לפי תאריך, סטטוס וסוג, בחירת עמודות, הדפסה והורדה לאקסל"],["1.3.0","סטטוס ביטול וסטטוס כשל במסירה עם סיבה, חלון וואטסאפ אוטומטי ללקוח בשינוי סטטוס, הודעות ניתנות לעריכה, קישור איתור אישי"],["1.2.0","חיפוש לפי כל השדות, דף איתור חבילה ללקוחות (מספר חבילה וטלפון), תפקידים: אדמין, משרד ושליח"],["1.1.0","מחירון לפי סוג, כספים ותשלומים לשליח, חיפוש כתובת בגוגל, איסוף חזור בלבד, מספר גרסה"],["1.0.0","גרסה ראשונה: משלוחים, סטטוסים, טיימר, היסטוריה, צילום, הודעות"]];
 var GOOGLE_KEY="";
 var TRACK_URL="https://tamid-bashlichut.flytech.workers.dev/track.html";
+var BUSINESS="דיאטת לורן";
 var SW_OK=true;
 var query="";
 var T={regular:"רגיל",double:"כפול",pickup:"איסוף",express:"מהיר",carton:"קרטון",cod:"גוביינא"};
@@ -817,14 +818,14 @@ function setCourierNote(id,v){
   toast("ההערה נשמרה");
 }
 var AUTO_DEF={
- pickup:"שלום, נפתחה בקשת איסוף ממך מס' {מספר} על ידי דיאטת לורן , בימים הקרובים שליח יתאם איתך את מועד האיסוף. יש לוודא כי החבילה ארוזה היטב וסגורה בצורה הרמטית",
- picked:"שלום {שם} , ההזמנה שלך מדיאטת לורן שמספרה {מספר} התקבלה אצלנו במחסנים ותצא להפצה בימים הקרובים. למעקב אחר המשלוח בכל רגע נתון: {קישור}",
- enroute:"שלום {שם}, חבילה {מספר} מדיאטת לורן תגיע היום ל{כתובת}. להשארה ליד הדלת — השב 1 + קוד כניסה/קומה/דירה. לתיקון כתובת — השב 3 + כתובת חדשה. (ייתכן ושינוי עיר / רחוב במעמד זה ידחה את ההפצה למועד אחר) מעקב: {קישור}",
- done:"היי {שם}, משלוח {מספר} מדיאטת לורן נמסר הרגע ל{כתובת}."};
+ pickup:"שלום, נפתחה בקשת איסוף ממך מס' {מספר} על ידי {עסק} , בימים הקרובים שליח יתאם איתך את מועד האיסוף. יש לוודא כי החבילה ארוזה היטב וסגורה בצורה הרמטית",
+ picked:"שלום {שם} , ההזמנה שלך מ{עסק} שמספרה {מספר} התקבלה אצלנו במחסנים ותצא להפצה בימים הקרובים. למעקב אחר המשלוח בכל רגע נתון: {קישור}",
+ enroute:"שלום {שם}, חבילה {מספר} מ{עסק} תגיע היום ל{כתובת}. להשארה ליד הדלת — השב 1 + קוד כניסה/קומה/דירה. לתיקון כתובת — השב 3 + כתובת חדשה. (ייתכן ושינוי עיר / רחוב במעמד זה ידחה את ההפצה למועד אחר) מעקב: {קישור}",
+ done:"היי {שם}, משלוח {מספר} מ{עסק} נמסר הרגע ל{כתובת}."};
 var AUTO=Object.assign({},AUTO_DEF);
 var FAIL_REASONS=["אין מענה","כתובת שגויה","נדחה על ידי הלקוח למועד אחר","לקוח סירב לקבל","אחר (פירוט חופשי)"];
 function trackLink(p){return TRACK_URL?TRACK_URL+"?n="+encodeURIComponent(p.number||"")+"&p="+encodeURIComponent(normPhone(p.phone)):""}
-function fillTpl(t,p){return t.replace(/\{שם\}/g,p.name||"").replace(/\{מספר\}/g,p.number||"").replace(/\{כתובת\}/g,p.address||"").replace(/\{כמות\}/g,p.qty||1).replace(/\{סכום\}/g,p.codAmount?fm(p.codAmount):"").replace(/\{קישור\}/g,trackLink(p))}
+function fillTpl(t,p){return t.replace(/\{שם\}/g,p.name||"").replace(/\{מספר\}/g,p.number||"").replace(/\{כתובת\}/g,p.address||"").replace(/\{כמות\}/g,p.qty||1).replace(/\{סכום\}/g,p.codAmount?fm(p.codAmount):"").replace(/\{עסק\}/g,BUSINESS).replace(/\{קישור\}/g,trackLink(p))}
 function msgFor(p){return fillTpl(tpl,p)}
 function applyMsgDoc(x){
   if(typeof x.text==="string"&&x.text)tpl=x.text;
@@ -1345,7 +1346,7 @@ var SENDER="מאת: קליר פלאנט בע\"מ / דיאטת לורן";
 function labelHtml(p,i,n){
   i=i||1;n=n||1;
   var cod=p.type==="cod",tag=cod?"גוביינא · לגבות "+fm(p.codAmount||0):(p.type==="pickup"?"איסוף · חזור בלבד":typeLabel(p.type));
-  return '<div class="lbl"><div class="lsend">'+esc(SENDER)+'</div><div class="lt"><span class="lty'+(cod?' cod':'')+'">'+esc(tag)+'</span><span class="lof">'+i+' מתוך '+n+'</span></div>'
+  return '<div class="lbl">'+(SENDER?'<div class="lsend">'+esc(SENDER)+'</div>':'')+'<div class="lt"><span class="lty'+(cod?' cod':'')+'">'+esc(tag)+'</span><span class="lof">'+i+' מתוך '+n+'</span></div>'
    +'<div class="ln">'+esc(p.name)+'</div><div class="la">'+esc(p.address||"")+'</div><div class="lp" dir="ltr" style="text-align:right">'+esc(p.phone||"")+'</div>'
    +(p.notes?'<div class="lnote">'+esc(p.notes)+'</div>':'')
    +'<div class="lb">'+barcodeSvg(p.number,92,6)+'<div class="lnr"><span class="ldt">'+esc(new Date(p.createdAt).toLocaleDateString("he-IL"))+'</span><span class="lnum" dir="ltr">'+esc(p.number||"")+'</span><span></span></div></div></div>';
@@ -1496,7 +1497,7 @@ function openMissing(){
 function openMsg(){
   var m=document.getElementById("modal");
   var fields=[["text","הודעה כללית (כפתורי וואטסאפ ו-SMS בכרטיס)",tpl],["pickup","פתיחת בקשת איסוף (כפתור 📲 בכרטיס איסוף)",AUTO.pickup],["picked","שינוי סטטוס ל\"נאסף\"",AUTO.picked],["enroute","שינוי סטטוס ל\"בדרך ללקוח\"",AUTO.enroute],["done","שינוי סטטוס ל\"נמסר\"",AUTO.done]];
-  m.innerHTML='<div class="modal" id="ov"><div class="sheet" role="dialog" aria-label="הודעות ללקוח"><h2 style="margin:0 0 4px">הודעות ללקוח</h2><p style="color:var(--mute);margin:0">משתנים: {שם} {מספר} {כתובת} {סכום} {כמות} {קישור} (קישור אישי לדף איתור החבילה). ההודעות האוטומטיות נפתחות לשליח בוואטסאפ בעת שינוי הסטטוס.</p>'
+  m.innerHTML='<div class="modal" id="ov"><div class="sheet" role="dialog" aria-label="הודעות ללקוח"><h2 style="margin:0 0 4px">הודעות ללקוח</h2><p style="color:var(--mute);margin:0">משתנים: {שם} {מספר} {כתובת} {סכום} {כמות} {עסק} {קישור} (קישור אישי לדף איתור החבילה). ההודעות האוטומטיות נפתחות לשליח בוואטסאפ בעת שינוי הסטטוס.</p>'
   +fields.map(function(f){return '<label for="tp_'+f[0]+'">'+f[1]+'</label><textarea id="tp_'+f[0]+'" rows="4">'+esc(f[2])+'</textarea>'}).join("")
   +'<div style="display:flex;gap:8px;margin-top:14px"><button class="btn" id="tplSave" style="flex:1">שמירה</button><button class="btn sec" id="tplReset">ברירת מחדל</button><button class="btn sec" id="cancel">ביטול</button></div></div></div>';
   document.getElementById("cancel").onclick=closeForm;
@@ -1697,43 +1698,43 @@ try{var v=localStorage.getItem("view");if(v==="courier"||v==="office")view=v}cat
 render();
 
 // ===== הגדרות Firebase: להחליף בערכים מהפרויקט שלך =====
-var FIREBASE_CONFIG={apiKey:"AIzaSyA0NaX161Zps-lEmAUhXlYgkOkJvdSagO0",authDomain:"tamid-bashlichut.firebaseapp.com",projectId:"tamid-bashlichut",appId:"1:591655933588:web:3e1da334eb8d45c77b4681"};
-var ADMIN_EMAILS=["yakovfi@gmail.com"]; // אדמין: הכל כולל מחירון וכספים (חייב להתאים ל-firestore.rules)
-var OFFICE_EMAILS=["levchayale@gmail.com"]; // משרד (השליח הוא כל משתמש אחר מורשה בחוקים)
-// =====================================================
-var needLogin=false,auth=null;
-function showLogin(msg){
-  document.querySelector(".seg").style.display="none";
-  document.getElementById("app").innerHTML='<div class="card" style="max-width:380px;margin:24px auto"><h2 style="margin:0 0 4px">התחברות</h2><label for="lgEmail">אימייל</label><input id="lgEmail" type="email" autocomplete="username" inputmode="email"><label for="lgPass">סיסמה</label><input id="lgPass" type="password" autocomplete="current-password"><div id="lgErr" style="color:var(--bad);font-weight:700;min-height:22px;margin-top:6px">'+esc(msg||"")+'</div><button class="btn big" id="lgGo">כניסה</button></div>';
-  var go=function(){
-    var em=document.getElementById("lgEmail").value.trim(),pw=document.getElementById("lgPass").value;
-    document.getElementById("lgErr").textContent="";
-    auth.signInWithEmailAndPassword(em,pw).catch(function(){document.getElementById("lgErr").textContent="אימייל או סיסמה שגויים"});
-  };
-  document.getElementById("lgGo").onclick=go;
-  document.getElementById("lgPass").onkeydown=function(e){if(e.key==="Enter")go()};
-}
-(function(){
-  if(FIREBASE_CONFIG.apiKey==="YOUR_API_KEY"||typeof firebase==="undefined"){localMode=true;lsLoad();render();return}
-  firebase.initializeApp(FIREBASE_CONFIG);auth=firebase.auth();var fs=firebase.firestore();
-  var unsubP=null,unsubS=null,unsubX=null,offices=OFFICE_EMAILS.map(function(x){return x.toLowerCase()}),admins=ADMIN_EMAILS.map(function(x){return x.toLowerCase()});
-  auth.onAuthStateChanged(function(u){
-    if(unsubP){unsubP();unsubP=null}if(unsubS){unsubS();unsubS=null}if(unsubX){unsubX();unsubX=null}
-    if(!u){db=null;needLogin=true;parcels=[];document.getElementById("logout").style.display="none";render();return}
-    needLogin=false;db=fs;localMode=false;
-    var em=(u.email||"").toLowerCase();canAdmin=admins.indexOf(em)>-1;canOffice=canAdmin||offices.indexOf(em)>-1;
-    if(!canOffice)view="courier";
-    document.getElementById("logout").style.display="";
-    unsubS=db.collection("settings").doc("msg").onSnapshot(function(s){var x=s.exists&&s.data();if(x){applyMsgDoc(x);if(!document.getElementById("modal").innerHTML)render()}},function(){});
-    unsubX=subExtra();
-    unsubP=db.collection("parcels").onSnapshot(function(snap){
-      parcels=snap.docs.map(function(d){var x=d.data();x.id=d.id;return x});
-      if(!document.getElementById("modal").innerHTML&&!(document.activeElement&&document.activeElement.dataset&&document.activeElement.dataset.cn))render();
-    },function(){toast("אין הרשאה לקרוא נתונים")});
-    render();
-  });
-})();
-setInterval(function(){if(!document.getElementById("modal").innerHTML)render()},3600000);
+  var FIREBASE_CONFIG={apiKey:"AIzaSyA0NaX161Zps-lEmAUhXlYgkOkJvdSagO0",authDomain:"tamid-bashlichut.firebaseapp.com",projectId:"tamid-bashlichut",appId:"1:591655933588:web:3e1da334eb8d45c77b4681"};
+  var ADMIN_EMAILS=["yakovfi@gmail.com"]; // אדמין: הכל כולל מחירון וכספים (חייב להתאים ל-firestore.rules)
+  var OFFICE_EMAILS=["levchayale@gmail.com"]; // משרד (השליח הוא כל משתמש אחר מורשה בחוקים)
+  // =====================================================
+  var needLogin=false,auth=null;
+  function showLogin(msg){
+    document.querySelector(".seg").style.display="none";
+    document.getElementById("app").innerHTML='<div class="card" style="max-width:380px;margin:24px auto"><h2 style="margin:0 0 4px">התחברות</h2><label for="lgEmail">אימייל</label><input id="lgEmail" type="email" autocomplete="username" inputmode="email"><label for="lgPass">סיסמה</label><input id="lgPass" type="password" autocomplete="current-password"><div id="lgErr" style="color:var(--bad);font-weight:700;min-height:22px;margin-top:6px">'+esc(msg||"")+'</div><button class="btn big" id="lgGo">כניסה</button></div>';
+    var go=function(){
+      var em=document.getElementById("lgEmail").value.trim(),pw=document.getElementById("lgPass").value;
+      document.getElementById("lgErr").textContent="";
+      auth.signInWithEmailAndPassword(em,pw).catch(function(){document.getElementById("lgErr").textContent="אימייל או סיסמה שגויים"});
+    };
+    document.getElementById("lgGo").onclick=go;
+    document.getElementById("lgPass").onkeydown=function(e){if(e.key==="Enter")go()};
+  }
+  (function(){
+    if(FIREBASE_CONFIG.apiKey==="YOUR_API_KEY"||typeof firebase==="undefined"){localMode=true;lsLoad();render();return}
+    firebase.initializeApp(FIREBASE_CONFIG);auth=firebase.auth();var fs=firebase.firestore();
+    var unsubP=null,unsubS=null,unsubX=null,offices=OFFICE_EMAILS.map(function(x){return x.toLowerCase()}),admins=ADMIN_EMAILS.map(function(x){return x.toLowerCase()});
+    auth.onAuthStateChanged(function(u){
+      if(unsubP){unsubP();unsubP=null}if(unsubS){unsubS();unsubS=null}if(unsubX){unsubX();unsubX=null}
+      if(!u){db=null;needLogin=true;parcels=[];document.getElementById("logout").style.display="none";render();return}
+      needLogin=false;db=fs;localMode=false;
+      var em=(u.email||"").toLowerCase();canAdmin=admins.indexOf(em)>-1;canOffice=canAdmin||offices.indexOf(em)>-1;
+      if(!canOffice)view="courier";
+      document.getElementById("logout").style.display="";
+      unsubS=db.collection("settings").doc("msg").onSnapshot(function(s){var x=s.exists&&s.data();if(x){applyMsgDoc(x);if(!document.getElementById("modal").innerHTML)render()}},function(){});
+      unsubX=subExtra();
+      unsubP=db.collection("parcels").onSnapshot(function(snap){
+        parcels=snap.docs.map(function(d){var x=d.data();x.id=d.id;return x});
+        if(!document.getElementById("modal").innerHTML&&!(document.activeElement&&document.activeElement.dataset&&document.activeElement.dataset.cn))render();
+      },function(){toast("אין הרשאה לקרוא נתונים")});
+      render();
+    });
+  })();
+  setInterval(function(){if(!document.getElementById("modal").innerHTML)render()},3600000);
 </script>
 <script>/* Leaflet 1.9.4 (BSD-2-Clause) */
 /* @preserve
